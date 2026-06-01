@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Tetris">
+      <section class="gameboy-console" aria-label="Game Boy Tetris">
+        <div class="screen-bezel">
+          <div class="screen-brand">MODRETRO</div>
+
+          <div class="game-screen">
+            <section class="screen-left" aria-label="Hold et etat">
+              <div class="preview preview-hold">
+                <span>Hold</span>
+                <canvas id="hold" width="120" height="96" aria-label="Piece gardee"></canvas>
+              </div>
+              <span id="status-pill" class="status-pill">Pret</span>
+              <div class="stat compact-stat">
+                <span>Combo</span>
+                <strong id="combo">0</strong>
+              </div>
+            </section>
+
+            <section class="game-area" aria-label="Plateau de jeu">
+              <div class="board-wrap">
+                <canvas id="board" width="320" height="640" aria-label="Plateau Tetris"></canvas>
+                <div id="overlay" class="overlay is-visible" role="status" aria-live="polite">
+                  <p id="overlay-kicker">Pret</p>
+                  <h1 id="overlay-title">Tetris DX</h1>
+                  <p id="overlay-copy">La cartouche est prete.</p>
+                </div>
+              </div>
+            </section>
+
+            <aside class="side-panel" aria-label="Tableau de bord">
+              <div class="brand-row">
+                <p class="eyebrow">Pocket arcade</p>
+                <h2>Tetris DX</h2>
+              </div>
+
+              <div class="preview preview-next">
+                <span>Next</span>
+                <canvas id="next" width="120" height="180" aria-label="Prochaines pieces"></canvas>
+              </div>
+
+              <section class="stats-grid" aria-label="Statistiques">
+                <div class="stat">
+                  <span>Score</span>
+                  <strong id="score">0</strong>
+                </div>
+                <div class="stat">
+                  <span>Level</span>
+                  <strong id="level">1</strong>
+                </div>
+                <div class="stat">
+                  <span>Lines</span>
+                  <strong id="lines">0</strong>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <div class="console-name" aria-hidden="true">
+          <span>CHROMATIC</span>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="console-controls">
+          <div class="touch-controls" aria-label="Controles tactiles">
+            <button class="touch-button" type="button" data-action="left" aria-label="Gauche">Left</button>
+            <button class="touch-button" type="button" data-action="rotate" aria-label="Rotation">Turn</button>
+            <button class="touch-button" type="button" data-action="right" aria-label="Droite">Right</button>
+            <button class="touch-button" type="button" data-action="down" aria-label="Descendre">Down</button>
+            <button class="touch-button wide" type="button" data-action="drop" aria-label="Chute rapide">Drop</button>
+            <button class="touch-button" type="button" data-action="hold" aria-label="Garder">Hold</button>
+          </div>
+
+          <div class="actions" aria-label="Actions">
+            <button id="pause" type="button">Pause</button>
+            <button id="start" class="primary-action" type="button">Start</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <section class="scoreboard" aria-label="Meilleurs scores">
+          <div class="section-title">
+            <h3>Hall of fame</h3>
+            <button id="clear-scores" class="text-button" type="button">Clear</button>
+          </div>
+          <ol id="high-scores" class="high-scores"></ol>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
